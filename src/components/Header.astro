@@ -36,7 +36,7 @@ const isActive = (href: string) =>
 					<a
 						href={withBase(link.href)}
 						class:list={[
-							'glitch font-pixel rounded-lg px-3 py-2 text-lg transition-colors',
+							'glitch font-pixel inline-block rounded-lg px-3 py-2 text-lg transition-colors',
 							isActive(link.href)
 								? 'font-semibold text-cobalt'
 								: 'text-slate hover:text-ink',
