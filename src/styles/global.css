@@ -20,6 +20,32 @@
   --radius-xl: 2px;
 }
 
+/* Theme-dependent effect colors (dark is the default) */
+:root {
+  color-scheme: dark;
+  --grid-line: rgba(124, 58, 237, 0.12);
+  --scanline: rgba(255, 255, 255, 0.025);
+  --chrome: linear-gradient(180deg, #ffffff 0%, #c9c9d6 45%, #6b6b80 50%, #e8e8f0 100%);
+}
+
+/* Light mode: cream. Unlayered, so it overrides the @theme tokens. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: #f6efdf;
+  --color-surface: #fffaf0;
+  --color-ink: #1c1a29;
+  --color-cobalt: #1f5fd6;
+  --color-cobalt-hover: #174bb0;
+  --color-azure: #00707f;
+  --color-sky: #00707f;
+  --color-tint: #efe5cf;
+  --color-slate: #5e5a70;
+  --color-hairline: #e2d8c3;
+  --grid-line: rgba(124, 58, 237, 0.07);
+  --scanline: rgba(28, 26, 41, 0.025);
+  --chrome: linear-gradient(180deg, #1c1a29 0%, #3a3650 45%, #6b6680 50%, #1c1a29 100%);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -29,15 +55,15 @@ body {
   background-image:
     repeating-linear-gradient(
       to right,
-      rgba(124, 58, 237, 0.12) 0px,
-      rgba(124, 58, 237, 0.12) 1px,
+      var(--grid-line) 0px,
+      var(--grid-line) 1px,
       transparent 1px,
       transparent 48px
     ),
     repeating-linear-gradient(
       to bottom,
-      rgba(124, 58, 237, 0.12) 0px,
-      rgba(124, 58, 237, 0.12) 1px,
+      var(--grid-line) 0px,
+      var(--grid-line) 1px,
       transparent 1px,
       transparent 48px
     );
@@ -52,7 +78,7 @@ body::after {
   z-index: 60;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.025) 0 1px,
+    var(--scanline) 0 1px,
     transparent 1px 3px
   );
 }
@@ -179,7 +205,7 @@ body::after {
 
 /* Chrome page titles */
 h1.font-display {
-  background: linear-gradient(180deg, #ffffff 0%, #c9c9d6 45%, #6b6b80 50%, #e8e8f0 100%);
+  background: var(--chrome);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -247,4 +273,10 @@ h1.font-display {
     clip-path: none;
     transform: translate(2px, 0);
   }
+}
+
+/* Theme toggle icon: show the mode you'd switch to */
+html[data-theme="light"] .theme-icon-sun,
+html:not([data-theme="light"]) .theme-icon-moon {
+  display: none;
 }

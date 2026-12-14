@@ -23,6 +23,16 @@ const pageUrl = new URL(Astro.url.pathname, site).toString();
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
+		<script is:inline>
+			(() => {
+				let t = null;
+				try { t = localStorage.getItem('theme'); } catch {}
+				if (t !== 'light' && t !== 'dark') {
+					t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+				}
+				document.documentElement.dataset.theme = t;
+			})();
+		</script>
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
