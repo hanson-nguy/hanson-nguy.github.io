@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Orbitron", "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-pixel: "VT323", ui-monospace, monospace;
+  --font-display: "Paytone One", "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Fira Code", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --color-paper: #07070d;
   --color-surface: #10101c;
   --color-ink: #e8e8f0;
-  --color-cobalt: #ff2bd6;
-  --color-cobalt-hover: #ff6be3;
+  --color-cobalt: #4d8bff;
+  --color-cobalt-hover: #7aa2ff;
   --color-azure: #00f0ff;
   --color-sky: #00f0ff;
   --color-tint: #1a1a2e;
@@ -207,14 +206,14 @@ h1.font-display {
 .glitch:hover::before,
 .group:hover .glitch::before {
   opacity: 0.8;
-  color: #ff2bd6;
+  color: var(--color-cobalt);
   animation: glitch-a 300ms steps(2) infinite;
 }
 
 .glitch:hover::after,
 .group:hover .glitch::after {
   opacity: 0.8;
-  color: #00f0ff;
+  color: var(--color-azure);
   animation: glitch-b 300ms steps(2) infinite;
 }
 
