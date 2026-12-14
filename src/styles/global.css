@@ -1,20 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Paytone One", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "VT323", ui-monospace, monospace;
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Fira Code", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --color-paper: #f6f8fc;
-  --color-surface: #ffffff;
-  --color-ink: #0e1b3a;
-  --color-cobalt: #0047ab;
-  --color-cobalt-hover: #1e5fd6;
-  --color-azure: #4c82e8;
-  --color-sky: #9dbbf0;
-  --color-tint: #e9f0fc;
-  --color-slate: #5b6b84;
-  --color-hairline: #e2e8f3;
+  --color-paper: #07070d;
+  --color-surface: #10101c;
+  --color-ink: #e8e8f0;
+  --color-cobalt: #ff2bd6;
+  --color-cobalt-hover: #ff6be3;
+  --color-azure: #00f0ff;
+  --color-sky: #00f0ff;
+  --color-tint: #1a1a2e;
+  --color-slate: #8a8aa3;
+  --color-hairline: #26263a;
+
+  --radius-lg: 2px;
+  --radius-xl: 2px;
 }
 
 html {
@@ -26,19 +30,32 @@ body {
   background-image:
     repeating-linear-gradient(
       to right,
-      var(--color-tint) 0px,
-      var(--color-tint) 1px,
+      rgba(124, 58, 237, 0.12) 0px,
+      rgba(124, 58, 237, 0.12) 1px,
       transparent 1px,
       transparent 48px
     ),
     repeating-linear-gradient(
       to bottom,
-      var(--color-tint) 0px,
-      var(--color-tint) 1px,
+      rgba(124, 58, 237, 0.12) 0px,
+      rgba(124, 58, 237, 0.12) 1px,
       transparent 1px,
       transparent 48px
     );
   color: var(--color-ink);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0 1px,
+    transparent 1px 3px
+  );
 }
 
 ::selection {
@@ -110,6 +127,7 @@ body {
 
 .markdown code {
   font-family: var(--font-mono);
+  color: var(--color-azure);
   font-size: 0.875em;
   background-color: var(--color-tint);
   padding: 0.15em 0.4em;
@@ -118,8 +136,8 @@ body {
 
 .markdown pre {
   background-color: var(--color-surface);
-  border: 1px solid var(--color-hairline);
-  border-radius: 0.75rem;
+  border: 1px solid var(--color-azure);
+  border-radius: 2px;
   padding: 1.25rem;
   overflow-x: auto;
 }
@@ -158,27 +176,4 @@ body {
 .markdown th {
   color: var(--color-ink);
   background-color: var(--color-tint);
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee {
-  overflow: hidden;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 36s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
 }

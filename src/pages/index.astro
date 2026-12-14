@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import Ticker from '../components/Ticker.astro';
 import FeatureRow from '../components/FeatureRow.astro';
 import { formatDate } from '../lib/format';
 import { withBase } from '../lib/path';
@@ -59,7 +58,6 @@ const statusLabel = {
 		</div>
 	</section>
 
-	<Ticker />
 
 	<section class="mx-auto w-full max-w-6xl px-5 py-20">
 		<div class="mb-12 flex items-end justify-between">
