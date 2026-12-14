@@ -177,3 +177,75 @@ body::after {
   color: var(--color-ink);
   background-color: var(--color-tint);
 }
+
+/* Chrome page titles */
+h1.font-display {
+  background: linear-gradient(180deg, #ffffff 0%, #c9c9d6 45%, #6b6b80 50%, #e8e8f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.02em;
+}
+
+/* Glitch: RGB split, hover only. Requires data-text matching the text. */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  text-align: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch:hover::before,
+.group:hover .glitch::before {
+  opacity: 0.8;
+  color: #ff2bd6;
+  animation: glitch-a 300ms steps(2) infinite;
+}
+
+.glitch:hover::after,
+.group:hover .glitch::after {
+  opacity: 0.8;
+  color: #00f0ff;
+  animation: glitch-b 300ms steps(2) infinite;
+}
+
+@keyframes glitch-a {
+  0%   { clip-path: inset(0 0 60% 0);   transform: translate(-2px, -1px); }
+  25%  { clip-path: inset(40% 0 20% 0); transform: translate(2px, 1px); }
+  50%  { clip-path: inset(70% 0 0 0);   transform: translate(-1px, 0); }
+  75%  { clip-path: inset(10% 0 55% 0); transform: translate(2px, -1px); }
+  100% { clip-path: inset(0 0 60% 0);   transform: translate(-2px, 1px); }
+}
+
+@keyframes glitch-b {
+  0%   { clip-path: inset(55% 0 0 0);   transform: translate(2px, 1px); }
+  25%  { clip-path: inset(0 0 70% 0);   transform: translate(-2px, 0); }
+  50%  { clip-path: inset(30% 0 30% 0); transform: translate(1px, -1px); }
+  75%  { clip-path: inset(65% 0 5% 0);  transform: translate(-2px, 1px); }
+  100% { clip-path: inset(55% 0 0 0);   transform: translate(2px, -1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch:hover::before,
+  .group:hover .glitch::before {
+    animation: none;
+    clip-path: none;
+    transform: translate(-2px, 0);
+  }
+
+  .glitch:hover::after,
+  .group:hover .glitch::after {
+    animation: none;
+    clip-path: none;
+    transform: translate(2px, 0);
+  }
+}

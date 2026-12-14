@@ -39,9 +39,10 @@ const img = withBase(post.data.image);
 		<a href={url}>
 			<h2
 				class:list={[
-					'text-xl font-semibold text-ink transition-colors',
+					'glitch text-xl font-semibold text-ink transition-colors',
 					post.data.category === 'academic' ? 'group-hover:text-cobalt' : 'group-hover:text-azure',
 				]}
+				data-text={post.data.title}
 			>
 				{post.data.title}
 			</h2>

@@ -24,7 +24,8 @@ const isActive = (href: string) =>
 	>
 		<a
 			href={withBase('/')}
-			class="font-display text-xl tracking-tight text-ink"
+			class="glitch font-pixel text-2xl tracking-tight text-ink"
+			data-text="hanson.dev"
 		>
 			hanson<span class="text-cobalt">.dev</span>
 		</a>
@@ -35,11 +36,12 @@ const isActive = (href: string) =>
 					<a
 						href={withBase(link.href)}
 						class:list={[
-							'rounded-lg px-3 py-2 text-sm transition-colors',
+							'glitch font-pixel rounded-lg px-3 py-2 text-lg transition-colors',
 							isActive(link.href)
 								? 'font-semibold text-cobalt'
 								: 'text-slate hover:text-ink',
 						]}
+						data-text={link.label}
 					>
 						{link.label}
 					</a>
@@ -67,11 +69,12 @@ const isActive = (href: string) =>
 					<a
 						href={withBase(link.href)}
 						class:list={[
-							'block rounded-lg px-3 py-2 text-sm transition-colors',
+							'glitch font-pixel block rounded-lg px-3 py-2 text-lg transition-colors',
 							isActive(link.href)
 								? 'font-semibold text-cobalt'
 								: 'text-slate hover:text-ink',
 						]}
+						data-text={link.label}
 					>
 						{link.label}
 					</a>
